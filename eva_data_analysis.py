@@ -1,6 +1,6 @@
 # https://data.nasa.gov/resource/eva.json (with modifications)
-data_f = open('eva-data.json', 'r')
-data_t = open('eva-data.csv','w')
+data_f = open('eva-data.json', 'r', encoding='ascii')  # we think ascii is enough for this data
+data_t = open('eva-data.csv','w', encoding='utf-8')    # we want UTF-8 for the output file to encode a larger character set
 g_file = 'cumulative_eva_graph.png'
 
 fieldnames = ("EVA #", "Country", "Crew    ", "Vehicle", "Date", "Duration", "Purpose")
