@@ -5,6 +5,9 @@ import pandas as pd
 def read_json_to_dataframe(input_file):
     """Read data from JSON file and preprocess it into a pandas.DataFrame.
     
+    Converts the 'eva' column from string to float and removes records with
+    missing 'duration' or 'date'.
+
     Args:
         input_file (file or str): A file object for the JSON data.
 
@@ -32,8 +35,15 @@ def write_dataframe_to_csv(df, output_file):
 
 
 def plot_cumulative_time_in_space(df, graph_file):
-    """Plot cumulative time spent in space over the years and save the graph as an image file.
-    
+    """Plot cumulative time spent in space over the years and save the graph as
+    an image file.
+
+    Calculates the cumulative time spent in space by converting the 'duration'
+    column from "HH:MM" format to hours.
+
+    Plots the cumulative time against the 'date' column and saves the graph to
+    the specified file path.
+
     Args:
         df (pandas.DataFrame): The DataFrame containing the EVA data.
         graph_file (str): The file path for saving the graph image.
