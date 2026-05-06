@@ -9,8 +9,6 @@ input_file = open('eva-data.json', 'r', encoding='ascii')  # we think ascii is e
 output_file = open('eva-data.csv','w', encoding='utf-8')    # we want UTF-8 for the output file to encode a larger character set
 graph_file = 'cumulative_eva_graph.png'
 
-fieldnames = ("EVA #", "Country", "Crew    ", "Vehicle", "Date", "Duration", "Purpose")
-
 data=[]
 
 for i in range(375):
