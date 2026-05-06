@@ -5,22 +5,22 @@ import matplotlib.pyplot as plt
 
 
 # https://data.nasa.gov/resource/eva.json (with modifications)
-data_f = open('eva-data.json', 'r', encoding='ascii')  # we think ascii is enough for this data
-data_t = open('eva-data.csv','w', encoding='utf-8')    # we want UTF-8 for the output file to encode a larger character set
-g_file = 'cumulative_eva_graph.png'
+input_file = open('eva-data.json', 'r', encoding='ascii')  # we think ascii is enough for this data
+output_file = open('eva-data.csv','w', encoding='utf-8')    # we want UTF-8 for the output file to encode a larger character set
+graph_file = 'cumulative_eva_graph.png'
 
 fieldnames = ("EVA #", "Country", "Crew    ", "Vehicle", "Date", "Duration", "Purpose")
 
 data=[]
 
 for i in range(375):
-    line=data_f.readline()
+    line=input_file.readline()
     print(line)
     data.append(json.loads(line[1:-1]))
 #data.pop(0)
 ## Comment out this bit if you don't want the spreadsheet
 
-w=csv.writer(data_t)
+w=csv.writer(output_file)
 
 time = []
 date =[]
@@ -57,5 +57,5 @@ plt.plot(date,t[1:], 'ko-')
 plt.xlabel('Year')
 plt.ylabel('Total time spent in space to date (hours)')
 plt.tight_layout()
-plt.savefig(g_file)
+plt.savefig(graph_file)
 plt.show()
