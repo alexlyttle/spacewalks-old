@@ -8,7 +8,7 @@ input_file = open('./eva-data.json', 'r', encoding='ascii')
 output_file = open('./eva-data.csv', 'w', encoding='utf-8')
 graph_file = './cumulative_eva_graph.png'
 
-# Load and preprocess the data
+# Load and preprocess the Extra Vehicular Activity (EVA) data
 print(f"Reading JSON file {input_file.name}")
 eva_df = pd.read_json(input_file, convert_dates=['date'], encoding='ascii')
 eva_df['eva'] = eva_df['eva'].astype(float)  # Convert from string to float
