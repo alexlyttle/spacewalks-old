@@ -114,8 +114,8 @@ def add_duration_hours(df):
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         # Data source: https://data.nasa.gov/resource/eva.json (with modifications)
-        input_file = './eva-data.json'
-        output_file = './eva-data.csv'
+        input_file = './data/eva-data.json'
+        output_file = './results/eva-data.csv'
         print("Input and output files not specified. Using default input and output files.")
     elif len(sys.argv) == 3:
         input_file = sys.argv[1]
@@ -125,5 +125,5 @@ if __name__ == "__main__":
         print("Too many arguments. Please provide input and output file paths only.")
         sys.exit(1)
 
-    graph_file = './cumulative_eva_graph.png'
+    graph_file = './results/cumulative_eva_graph.png'
     main(input_file, output_file, graph_file)
