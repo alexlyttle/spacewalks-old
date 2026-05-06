@@ -3,6 +3,14 @@ import pandas as pd
 
 
 def read_json_to_dataframe(input_file):
+    """Read data from JSON file and preprocess it into a pandas.DataFrame.
+    
+    Args:
+        input_file (file or str): A file object for the JSON data.
+
+    Returns:
+        pandas.DataFrame: A DataFrame containing the cleaned EVA data.
+    """
     # Load and preprocess the Extra Vehicular Activity (EVA) data
     print(f"Reading JSON file {input_file.name}")
     eva_df = pd.read_json(input_file, convert_dates=['date'], encoding='ascii')
@@ -12,12 +20,24 @@ def read_json_to_dataframe(input_file):
 
 
 def write_dataframe_to_csv(df, output_file):
+    """Write the cleaned DataFrame to a CSV file.
+    
+    Args:
+        df (pandas.DataFrame): The DataFrame to be saved.
+        output_file (file or str): A file object for the output CSV file.
+    """
     # Save the cleaned data to a new CSV file
     print(f"Saving data to CSV file {output_file.name}")
     df.to_csv(output_file, index=False, encoding='utf-8')
 
 
 def plot_cumulative_time_in_space(df, graph_file):
+    """Plot cumulative time spent in space over the years and save the graph as an image file.
+    
+    Args:
+        df (pandas.DataFrame): The DataFrame containing the EVA data.
+        graph_file (str): The file path for saving the graph image.
+    """
     # Create new columns to use in the graph
     df['duration_hours'] = df['duration'].str.split(":").apply(lambda x: int(x[0]) + int(x[1])/60)
     df['cumulative_time'] = df['duration_hours'].cumsum()
