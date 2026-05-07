@@ -6,9 +6,4 @@ def test_text_to_duration_integer():
 
 
 def test_text_to_duration_float():
-    assert text_to_duration("10:15") == 10.25
-
-
-if __name__ == "__main__":
-    test_text_to_duration_integer()
-    test_text_to_duration_float()
+    assert abs(text_to_duration("10:20") - 10.3333333) < 1e-5
