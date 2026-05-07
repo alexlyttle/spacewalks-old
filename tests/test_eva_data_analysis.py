@@ -10,14 +10,16 @@ def test_text_to_duration_float():
     assert text_to_duration("10:20") == pytest.approx(10.3333333)
 
 
-def test_calculate_crew_size():
+@pytest.mark.parametrize(
+    "crew,expected",
+    [
+        ("Smith;", 1),
+        ("Smith;Jones;", 2),
+    ]
+)
+def test_calculate_crew_size(crew, expected):
     """Test the calculate_crew_size function with typical values and edge cases"""
-    
-    # Crew size of 1
-    assert calculate_crew_size("Smith;") == 1
-
-    # Crew size of 2
-    assert calculate_crew_size("Smith;Jones;") == 2
+    assert calculate_crew_size(crew) == expected
 
 
 def test_calculate_crew_size_edge_cases():
