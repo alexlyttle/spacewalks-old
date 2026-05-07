@@ -3,3 +3,4 @@ venv_spacewalks/
 results/**
 !.gitkeep
 __pycache__/
+.coverage
