@@ -2,3 +2,4 @@ venv_spacewalks/
 .DS_Store
 results/**
 !.gitkeep
+__pycache__/
