@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Alexander Lyttle
+# Licensed under the MIT License (see LICENSE for details)
 import sys
 import matplotlib.pyplot as plt
 import pandas as pd
