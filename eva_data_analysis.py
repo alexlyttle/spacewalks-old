@@ -6,7 +6,7 @@ import pandas as pd
 import re
 
 
-def main(input_file, output_file, graph_file):
+def main(input_file, output_file, graph_file, duration_by_astronaut_file):
     print("--START--")
 
     # Read the data from JSON file
@@ -23,6 +23,10 @@ def main(input_file, output_file, graph_file):
 
     # Plot cumulative time spent in space over years
     plot_cumulative_time_in_space(eva_data, graph_file)
+
+    # Calculate and export duration by astronaut
+    duration_by_astronaut = summary_duration_by_astronaut(eva_data)
+    write_dataframe_to_csv(duration_by_astronaut, duration_by_astronaut_file)  # nice example of reusing a generic function
 
     print("--END--")
 
@@ -153,6 +157,25 @@ def add_crew_size_column(df):
     return df_copy
 
 
+def summary_duration_by_astronaut(df):
+    """
+    Summarise the duration data by each astronaut and saves resulting table to a CSV file
+
+    Args: 
+        df (pd.DataFrame): Input dataframe to be summarised
+
+    
+    Returns:
+        sum_by_astro (pd.DataFrame): Data frame with a row for each astronaut and a summarised column 
+    """
+    print(f'Calculating summary of total EVA time by astronaut')
+    subset = df.loc[:,['crew', 'duration']] # subset to work with only relevant columns
+    subset = add_duration_hours(subset) # need duration_hours for easier calcs
+    subset = subset.drop('duration', axis=1) # dropping the extra 'duration' column as it contains string values not suitable for calulations
+    subset = subset.groupby('crew').sum() 
+    return subset
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         # Data source: https://data.nasa.gov/resource/eva.json (with modifications)
@@ -168,4 +191,5 @@ if __name__ == "__main__":
         sys.exit(1)
 
     graph_file = './results/cumulative_eva_graph.png'
-    main(input_file, output_file, graph_file)
+    duration_by_astronaut_file = './results/duration_by_astronaut.csv'
+    main(input_file, output_file, graph_file, duration_by_astronaut_file)
