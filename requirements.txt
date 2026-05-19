@@ -34,7 +34,7 @@ pillow==12.2.0
 platformdirs==4.9.6
 pluggy==1.6.0
 Pygments==2.20.0
-pymdown-extensions==10.21.2
+pymdown-extensions==10.21.3
 pyparsing==3.3.2
 pytest==9.0.3
 pytest-cov==7.1.0
