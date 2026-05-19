@@ -10,7 +10,7 @@ cycler==0.12.1
 fonttools==4.62.1
 ghp-import==2.1.0
 griffelib==2.0.2
-idna==3.13
+idna==3.15
 iniconfig==2.3.0
 Jinja2==3.1.6
 kiwisolver==1.5.0
